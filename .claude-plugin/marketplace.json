@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Official Nikiwa plugin marketplace: blockchain forensics tools for AI agents.",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "nikiwa",
       "source": "./",
-      "description": "Nikiwa MCP server (50 blockchain forensics tools) plus a guided setup skill. Installing registers the server; authenticate with your Nikiwa account via OAuth on first use.",
+      "description": "Nikiwa connects a read-only blockchain MCP server with guided setup and ten research skills for wallets, transactions, tokens, portfolios, DeFi and markets.",
       "author": {
         "name": "Nikiwa",
         "url": "https://nikiwa.com"

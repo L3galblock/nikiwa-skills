@@ -1,12 +1,13 @@
 {
   "name": "nikiwa",
-  "version": "1.0.2",
-  "description": "Nikiwa blockchain forensics for your agent: registers the Nikiwa MCP server (50 tools for wallet risk, token analysis, on-chain forensics, DeFi and prediction-market data) plus a guided setup skill.",
+  "version": "1.1.0",
+  "description": "Read-only blockchain analysis for wallets, tokens and transactions across Ethereum and other EVM networks, Bitcoin, Tron and Solana.",
   "author": {
     "name": "Nikiwa",
     "url": "https://nikiwa.com"
   },
   "homepage": "https://docs.nikiwa.com",
+  "privacyPolicyUrl": "https://nikiwa.com/privacy",
   "repository": "https://github.com/L3galblock/nikiwa-skills",
   "license": "MIT",
   "keywords": [
@@ -20,7 +21,7 @@
   "mcpServers": {
     "nikiwa": {
       "type": "http",
-      "url": "https://pro-api.nikiwa.com/mcp"
+      "url": "https://pro-api.nikiwa.com/mcp/"
     }
   }
 }
