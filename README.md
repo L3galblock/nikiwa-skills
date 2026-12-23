@@ -1,12 +1,18 @@
 # Nikiwa Skills & Plugin
 
-Official agent integrations for [Nikiwa](https://nikiwa.com), the blockchain forensics and investigation platform. Connects your AI agent to the Nikiwa MCP server: 50 tools for wallet risk scoring, address profiling, counterparty mapping, token and contract risk, DeFi market data, Hyperliquid activity, and Polymarket positions.
+Connect your agent to [Nikiwa](https://nikiwa.com) for read-only blockchain research. The plugin includes ten research workflows and guided setup. Each data lookup uses account credits.
 
 ## Install
 
 ### Claude Code plugin (recommended)
 
-Registers the Nikiwa MCP server and the setup skill in one step:
+Install the Nikiwa MCP server and all eleven skills in Claude Code.
+
+```
+/plugin install nikiwa --marketplace L3galblock/nikiwa-skills
+```
+
+For clients with separate marketplace and installation commands, use the following two steps.
 
 ```
 /plugin marketplace add L3galblock/nikiwa-skills
@@ -17,7 +23,7 @@ On first use, Claude Code prompts you to authenticate with your Nikiwa account v
 
 ### Any agent (skill only)
 
-Installs the `nikiwa-setup` skill, which walks your agent through adding and authenticating the MCP server in whatever client it runs in:
+Choose skills for your agent, including `nikiwa-setup` for connecting and authenticating the MCP server.
 
 ```bash
 npx skills add L3galblock/nikiwa-skills
@@ -31,9 +37,19 @@ Per-client setup instructions (Claude.ai, ChatGPT, Cursor, VS Code, Codex, Gemin
 
 | Path | Purpose |
 | --- | --- |
-| `.claude-plugin/plugin.json` | Claude Code plugin manifest; registers the MCP server (`https://pro-api.nikiwa.com/mcp`) |
+| `.claude-plugin/plugin.json` | Registers the HTTPS MCP server at `https://pro-api.nikiwa.com/mcp/` |
 | `.claude-plugin/marketplace.json` | Marketplace manifest for `/plugin marketplace add` |
-| `skills/nikiwa-setup/SKILL.md` | Agent skill: guided install, authentication, and verification of the Nikiwa MCP server |
+| [Guided setup](skills/nikiwa-setup/SKILL.md) | Connect, authenticate and verify access |
+| [Wallet investigation](skills/wallet-investigation/SKILL.md) | Trace funding and counterparties |
+| [Wallet risk screening](skills/wallet-risk-screening/SKILL.md) | Check risk flags and issuer actions |
+| [Transaction forensics](skills/transaction-forensics/SKILL.md) | Reconstruct asset movements and fees |
+| [Token due diligence](skills/token-due-diligence/SKILL.md) | Inspect contract controls and deployer history |
+| [Portfolio analysis](skills/portfolio-analysis/SKILL.md) | Explain allocation and performance |
+| [Token flow analysis](skills/token-flow-analysis/SKILL.md) | Compare whale, smart-money and exchange flows |
+| [DeFi market research](skills/defi-market-research/SKILL.md) | Compare protocols, chains and sectors |
+| [Yield research](skills/yield-research/SKILL.md) | Screen pools by liquidity and yield components |
+| [Polymarket research](skills/polymarket-research/SKILL.md) | Inspect events, exposure and closed outcomes |
+| [Hyperliquid trader analysis](skills/hyperliquid-trader-analysis/SKILL.md) | Analyze positions and performance by account |
 
 ## Requirements
 
