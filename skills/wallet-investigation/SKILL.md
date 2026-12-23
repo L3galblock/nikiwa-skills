@@ -12,9 +12,9 @@ Set the scope to the requested address, chain, direction, asset and period. Pres
 
 ## Choose a starting point
 
-- “Top three by volume” needs only `nikiwa:get_wallet_counterparties` with `address`, `network` and `records_per_page=3`. For senders versus recipients or most frequent interactions, use `nikiwa:get_wallet_counterparties_analysis` instead. A high-volume counterparty may be an intermediary.
+- “Top three by volume” needs only `nikiwa:get_wallet_counterparties` with `address`, `network` and `records_per_page=3`. Set `order_field` to `volume_in_usd` for top senders, `volume_out_usd` for top recipients or `interaction_count` for most frequent interactions. Senders and recipients need one call each. A high-volume counterparty may be an intermediary.
 - “Where did these funds go?” or “Who funded it first?” Start with `nikiwa:get_wallet_transactions` for the relevant interval. Supply `from_date` and `to_date` as YYYY-MM-DD. Check status, direction and asset contract. For a specific transfer, confirm its legs with `nikiwa:analyze_transaction`.
-- For a broader profile, choose `nikiwa:get_wallet_risk_overview` for balances, counts and net flows, `nikiwa:get_wallet_transaction_patterns` for cadence, or `nikiwa:get_wallet_stats` for per-asset activity. The overview measures activity. Use `nikiwa:get_wallet_risk_score` only for security signals. Check the actual chain returned by stats, especially for `all`.
+- For a broader profile, use `nikiwa:get_wallet_profile` with `wallet_address` and one specific `network`. Read `activity` for balance, counts and net flows, and `token_stats` for per-asset activity; pass `tokens` for assets other than the native one. `token_stats` covers Ethereum, Tron, Solana and Bitcoin only. Check each section's `status` before using it. Use `nikiwa:get_wallet_transaction_patterns` for cadence and `nikiwa:get_wallet_risk_score` only for security signals.
 - For attribution or suspected connected wallets, read [Attribution and tracing](references/attribution.md). For requested deployments, use `nikiwa:get_wallet_deployed_contracts`.
 
 ## Reconstruct the evidence

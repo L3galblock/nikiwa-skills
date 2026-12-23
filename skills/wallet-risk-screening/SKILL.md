@@ -14,7 +14,7 @@ Use the full public address or resolve an ENS/SNS name with `nikiwa:resolve_name
 | --- | --- |
 | Is USDC frozen now on Base? | `nikiwa:is_address_blacklisted_by_stablecoin` with `address`, `network=base` and `issuer=circle`. USDT maps to `tether`. Ask for any missing issuer or network if required to answer. |
 | Has either issuer ever acted? | `nikiwa:get_wallet_stablecoin_compliance` takes only `wallet_address`. Filter returned events by requested chain and issuer, preserving dates. |
-| What risk signals are present? | `nikiwa:get_wallet_risk_score` with `wallet_address` and `network`. Explain the returned reasons. Use `nikiwa:get_wallet_address_profile` for supporting event history if needed. |
+| What risk signals are present? | `nikiwa:get_wallet_risk_score` with `wallet_address` and `network`. Explain the returned reasons. For recorded malicious events, read `platforms.data.malicious_events` from `nikiwa:get_wallet_profile` if needed. |
 
 For a combined request, show the current result alongside the applicable historical events. Order events by time per chain and issuer. If a later removal follows a freeze, include both dates. If current status conflicts with historical evidence, show both with their timestamps and leave the discrepancy unresolved.
 

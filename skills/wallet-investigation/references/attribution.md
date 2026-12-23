@@ -1,6 +1,6 @@
 # Attribution and tracing
 
-For “who owns this?” check account type with `nikiwa:get_wallet_account_meta` and returned platform associations with `nikiwa:get_wallet_address_profile`. Use `nikiwa:get_wallet_osint_record` only for relevant public address labels. Quote the source and date when available. Keep conflicts visible. Avoid connecting a pseudonymous wallet to a private individual based on inference.
+For “who owns this?” call `nikiwa:get_wallet_profile` once. Read `identity` for account type and label, `platforms` for platform associations and `scam_reports` for reports naming the address. Scam reports are unverified: present them as claims. Quote the source and date when available. Keep conflicts visible. Avoid connecting a pseudonymous wallet to a private individual based on inference.
 
 ## Follow one movement
 

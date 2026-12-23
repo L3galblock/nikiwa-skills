@@ -13,7 +13,7 @@ Pin the public wallet, chain scope and valuation period. Use `nikiwa:resolve_nam
 ## Match the question
 
 - “List my five holdings” needs `nikiwa:get_wallet_token_holdings` with `wallet_address`, `network` and `limit=5`. Check the sort order before calling them the largest.
-- “How concentrated?” Use `nikiwa:get_wallet_portfolio_breakdown` for composition and totals. If necessary, compute each share as asset USD value divided by a positive portfolio total with the same scope and timestamp. Label a subset denominator explicitly. Preserve a supplied unpriced or suspicious-asset flag and explain any exclusions.
+- “How concentrated?” Use `nikiwa:get_wallet_token_holdings` with a `limit` high enough to cover the wallet, up to 100. Compute each share as asset USD value divided by a positive portfolio total with the same scope and timestamp. Label a subset denominator explicitly. Preserve a supplied unpriced or suspicious-asset flag and explain any exclusions.
 - “How much did I make?” Use `nikiwa:get_wallet_pnl` with `address`, `network` and the requested `from_date` and `to_date` in YYYY-MM-DD. Check returned date coverage and cost basis. Report realized, unrealized and total values exactly once. Attribute gains by token only for covered rows. If detailed PnL is unsupported, explain that limitation.
 - For a cash-flow reconciliation use `nikiwa:get_wallet_transactions` only if needed. Separate transfers, trades and fees. A deposit raises account value without creating trading profit. A current holdings snapshot cannot establish a past balance.
 
